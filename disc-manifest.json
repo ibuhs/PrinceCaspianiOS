@@ -1,0 +1,13 @@
+{
+  "title": "The Chronicles of Narnia: Prince Caspian",
+  "title_id": "425607DB",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "21878591",
+      "executables": {
+        "default.xex": "ed6945a369eeae462952b4b0d7872f91a80971f6fe38ed2a3c341c214b7b714c"
+      }
+    }
+  }
+}

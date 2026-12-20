@@ -1,0 +1,36 @@
+template_dir = "templates"
+
+[project]
+name = "caspian"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp (default.xex 0.0.0.1), found by their register save and restore
+# (std r13,152(r3) / ld r13,152(r7)) before the first run.
+setjmp_address = 0x82975A30
+longjmp_address = 0x829753B0
+
+[vector_math]
+vexptefp = "exact"
+
+# The disc streamer hands buffers from thread to thread with plain stores (game_fixes.cpp).
+# The unpacked buffer and its position must be visible before the "ready" flag:
+[[entrypoint.midasm_hook]]
+address = 0x82135838
+name = "CaspianStreamPublish"
+registers = ["r26"]
+
+# and are read only after the flag has been seen:
+[[entrypoint.midasm_hook]]
+address = 0x82135A8C
+name = "CaspianStreamReceive"
+registers = ["r31"]
+
+# The same for a block from the disc once its size has been seen:
+[[entrypoint.midasm_hook]]
+address = 0x82135658
+name = "CaspianStreamReceive"
+registers = ["r31"]
