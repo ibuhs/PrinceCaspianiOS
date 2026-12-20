@@ -14,8 +14,9 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 
 | Area | Observed behavior |
 | --- | --- |
+| iPhone Duo | First launch, about 2.5 minutes on a hot phone (heat 2): the startup build, the opening films, the menus, and a new game with its save into the first level set, Cair Paravel. The first level set held the 30 FPS cap with no frame over 37 ms |
 | macOS | Title, menus, a new game, its save and Load Game after a relaunch. Every one of the 42 missions in the seven level sets was opened and played by script for 20 to 100 seconds each, without a crash |
-| Renderer pause | Pauses of 5, 0.2, 0.1 and 45 seconds; the game went on each time |
+| Renderer pause | On the Mac, pauses of 5, 0.2, 0.1 and 45 seconds; the game went on each time. On the phone, the renderer stopped with the GPU idle when the app was left, where the log ends |
 | Disc | The executable's hash verified |
 
 ### Known issues
@@ -152,7 +153,16 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 The game caps play and scenes at 30 frames per second, and menus and films at 60.
 
-On an Apple Silicon Mac, muted, with other builds and games running on it at the same time, the windows of 300 frames measured 29.2 to 30.0 FPS whenever the game got enough processor time, and 15.5 to 28.9 FPS when it did not. The GPU was at most 42% busy. Memory use was 2.0 to 2.3 GB. The store of recorded shaders holds 599 shaders and 1,781 pipelines from all seven level sets. Playing 21 of the missions a second time, for 100 seconds each, added between 0 and 18 pipelines per mission.
+On an iPhone Duo, in a first launch of about 2.5 minutes at heat 2:
+
+| Part | Frames per second, windows of 300 frames | Longest frame | GPU busy |
+| --- | --- | --- | --- |
+| Opening films and menus | 29.6 to 58.8 over 6 windows | 171 ms, the only one over 48 ms | 7–56% |
+| First level set of a new game | 30.0 in 3 of 5 windows; 36.4 and 39.7 in the two that include 60 FPS films or menus | 37 ms | 22–60% |
+
+The game used 0.6 to 1.2 processor cores in the level set. Memory use peaked at 1.1 GB, with 2.3 GB left for the app. Building the 1,781 recorded pipelines took 29.2 seconds on this first launch. The session added 6 pipelines and no new shaders, so the recorded store now holds 599 shaders and 1,787 pipelines.
+
+On an Apple Silicon Mac, muted, with other builds and games running on it at the same time, the windows of 300 frames measured 29.2 to 30.0 FPS whenever the game got enough processor time, and 15.5 to 28.9 FPS when it did not. The GPU was at most 42% busy. Memory use was 2.0 to 2.3 GB. The Mac recorded 599 shaders and 1,781 pipelines in all seven level sets. Playing 21 of the missions a second time, for 100 seconds each, added between 0 and 18 pipelines per mission.
 
 ## Technical notes
 
